@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "rohirik.agent-updater",
+  "name": "Agent Updater",
+  "version": "1.0.0",
+  "author": "RohiRIK",
+  "license": "MIT",
+  "description": "Keep your mise-managed AI coding agents (Claude Code, Codex, Gemini, OpenCode, Copilot, Crush, pi, ...) up to date from the bar.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "activation": "on-demand",
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Agent Updater",
+    "description": "See which AI agents have new versions and update them through mise.",
+    "category": "AI",
+    "defaultSection": "right",
+    "aliases": [
+      "agent-updater",
+      "agents-update"
+    ],
+    "allowMultiple": false,
+    "defaults": {
+      "checkIntervalSec": 3600,
+      "autoUpdate": false,
+      "autoPrune": false,
+      "notify": true,
+      "hideWhenCurrent": false,
+      "agents": "claude,codex,copilot,crush,gemini,opencode,pi,cursor-agent,amp,goose,qwen,droid,aider,kimi,cline,auggie,agy"
+    },
+    "schema": [
+      {
+        "key": "checkIntervalSec",
+        "type": "integer",
+        "label": "Check for updates every (seconds)",
+        "description": "How often mise is asked for new agent releases.",
+        "min": 300,
+        "max": 86400,
+        "step": 300,
+        "defaultValue": 3600
+      },
+      {
+        "key": "autoUpdate",
+        "type": "boolean",
+        "label": "Update automatically",
+        "description": "Install new agent versions as soon as a check finds them.",
+        "defaultValue": false
+      },
+      {
+        "key": "autoPrune",
+        "type": "boolean",
+        "label": "Remove old versions after updating",
+        "description": "Run mise prune on the agents after each update to free disk space.",
+        "defaultValue": false
+      },
+      {
+        "key": "notify",
+        "type": "boolean",
+        "label": "Notify on updates",
+        "description": "Send a desktop notification when new versions appear or finish installing.",
+        "defaultValue": true
+      },
+      {
+        "key": "hideWhenCurrent",
+        "type": "boolean",
+        "label": "Hide icon when everything is current",
+        "description": "Only show the bar icon while updates are pending.",
+        "defaultValue": false
+      },
+      {
+        "key": "agents",
+        "type": "string",
+        "label": "Agents to track",
+        "description": "Comma-separated mise tool names. Tools missing from your mise config are ignored.",
+        "defaultValue": "claude,codex,copilot,crush,gemini,opencode,pi,cursor-agent,amp,goose,qwen,droid,aider,kimi,cline,auggie,agy"
+      }
+    ]
+  }
+}

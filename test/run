@@ -1,0 +1,35 @@
+#!/bin/bash
+#
+# Aggregated test runner for the rohirik.agent-updater plugin.
+# Runs backend and manifest tests, continuing past failures so every file
+# gets its runtime coverage.
+#
+# Nothing here touches a real mise, git, pacman or agent install: backend.py's
+# external commands are stubbed, and the CLI integration test uses a fake mise
+# in a throwaway HOME.
+
+set -uo pipefail
+
+ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+TEST_DIR="$ROOT/test"
+
+failed=0
+
+run() {
+  local label="$1"
+  shift
+  printf '==> %s\n' "$label"
+  if ! "$@"; then
+    failed=1
+  fi
+}
+
+run "backend.py unit tests" python3 "$TEST_DIR/backend.test.py" -v
+run "Manifest and shell contract" python3 "$TEST_DIR/manifest.test.py" -v
+
+if [[ $failed -ne 0 ]]; then
+  printf '\nSome tests failed.\n' >&2
+  exit 1
+fi
+
+printf '\nAll tests passed.\n'

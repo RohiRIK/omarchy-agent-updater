@@ -1,0 +1,23 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test suite
+        # External commands are stubbed and the CLI test uses a fake mise, so
+        # this runs anywhere. The manifest test skips the Omarchy validation
+        # step when Omarchy is not installed.
+        run: test/run
