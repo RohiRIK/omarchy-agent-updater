@@ -25,8 +25,10 @@ class ManifestTests(unittest.TestCase):
     def test_schema_version_is_1(self):
         self.assertEqual(self.m["schemaVersion"], 1)
 
-    def test_id_matches_the_installed_directory(self):
-        self.assertEqual(self.m["id"], ROOT.name)
+    def test_id_is_stable(self):
+        # The checkout directory is the repo name, which differs from the
+        # plugin id, so pin the id itself rather than the folder name.
+        self.assertEqual(self.m["id"], "rohirik.agent-updater")
 
     def test_required_string_fields_are_present(self):
         for field in ("name", "version", "author", "license", "description"):
