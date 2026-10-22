@@ -6,6 +6,7 @@
   "author": "RohiRIK",
   "license": "MIT",
   "description": "Keep your mise-managed AI coding agents (Claude Code, Codex, Gemini, OpenCode, Copilot, Crush, pi, ...) up to date from the bar.",
+  "repository": "https://github.com/RohiRIK/omarchy-agent-updater",
   "kinds": [
     "bar-widget"
   ],

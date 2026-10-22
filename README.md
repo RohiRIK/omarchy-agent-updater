@@ -33,14 +33,15 @@ on the agent.
 
 ## Install
 
-Copy or symlink this folder into `~/.config/omarchy/plugins/`, then enable the
-widget:
+```sh
+omarchy plugin add https://github.com/RohiRIK/omarchy-agent-updater.git --enable
+```
+
+Plugin ID: `rohirik.agent-updater`. To enable an already installed copy:
 
 ```sh
 omarchy plugin enable rohirik.agent-updater right
 ```
-
-Plugin ID: `rohirik.agent-updater`.
 
 ## Use
 
